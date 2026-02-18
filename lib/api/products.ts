@@ -50,10 +50,6 @@ export const productsApi = {
       limit, 
       groupByCategory: false 
     })
-    if (response.data) {
-      // Filter featured products on client side
-      response.data.data = response.data.data.filter((p) => p.esDestacado)
-    }
     return response
   },
 

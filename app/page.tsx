@@ -9,6 +9,8 @@ import { ProductCard } from "@/components/product-card"
 import { ProductSkeleton } from "@/components/product-skeleton"
 import { Badge } from "@/components/ui/badge"
 import { ApiKeyModal } from "@/components/api-key-modal"
+import { PreprintedTapeHighlight } from "@/components/preprinted-tape-highlight"
+import { PlainTapeHighlight } from "@/components/plain-tape-highlight"
 import { productsApi } from "@/lib/api/products"
 import type { Articulo } from "@/lib/api/types"
 import { CheckCircle2, Truck, Shield, Award } from "lucide-react"
@@ -30,7 +32,8 @@ export default function HomePage() {
       }
 
       const response = await productsApi.getFeatured(6)
-      if (response.data?.data) {
+      console.log(response)
+      if (response.data) {
         setFeaturedProducts(response.data.data.slice(0, 6))
       } else if (response.error) {
         console.error("Error loading products:", response.error)
@@ -93,6 +96,10 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      <PreprintedTapeHighlight className="py-16 bg-background" />
+
+      <PlainTapeHighlight className="py-16 bg-secondary/30" />
 
       {/* Features Section */}
       <section className="py-16 bg-background">

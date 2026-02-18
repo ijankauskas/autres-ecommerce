@@ -16,6 +16,8 @@ import type { Articulo } from "@/lib/api/types"
 import { Search, SlidersHorizontal } from "lucide-react"
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
 import Link from "next/link"
+import { PreprintedTapeHighlight } from "@/components/preprinted-tape-highlight"
+import { PlainTapeHighlight } from "@/components/plain-tape-highlight"
 
 export default function ProductosPage() {
   const searchParams = useSearchParams()
@@ -182,6 +184,11 @@ export default function ProductosPage() {
             </p>
           </div>
         </section>
+
+        {selectedCategory === "impresas" && <PreprintedTapeHighlight className="py-10 bg-background" />}
+        {(selectedCategory === "empaque" || selectedCategory === "colores") && (
+          <PlainTapeHighlight className="py-10 bg-background" />
+        )}
 
         <div className="container py-8">
           <div className="grid lg:grid-cols-4 gap-8">
